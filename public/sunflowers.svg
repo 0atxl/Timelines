@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 288">
+  <defs>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#ffe87e"/><stop offset=".55" stop-color="#ffbb26"/><stop offset="1" stop-color="#eb7716"/>
+    </linearGradient>
+    <linearGradient id="green" x2=".35" y2="1">
+      <stop stop-color="#a4c860"/><stop offset="1" stop-color="#257860"/>
+    </linearGradient>
+    <pattern id="seeds" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <circle cx="2" cy="2" r="1" fill="#d98a44"/>
+    </pattern>
+    <g id="petal">
+      <path fill="url(#gold)" stroke="#e79825" stroke-width=".7" d="M0-15Q-16-31 2-54C0-43 21-36 0-15"/>
+      <path fill="#e67c22" opacity=".6" d="M-1-18Q-4-31 1-44Q-1-27 3-21Z"/>
+    </g>
+    <g id="quarter">
+      <use href="#petal"/><use href="#petal" transform="rotate(18) scale(1 .92)"/>
+      <use href="#petal" transform="rotate(36)"/><use href="#petal" transform="rotate(54) scale(1 .95)"/>
+      <use href="#petal" transform="rotate(72)"/>
+    </g>
+    <g id="bloom">
+      <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+      <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+      <circle r="24" fill="#a75125" stroke="#dd821e" stroke-width="3"/>
+      <circle r="20" fill="#5e3030"/><circle r="21" fill="url(#seeds)"/>
+      <circle r="11" fill="#482537" opacity=".62"/>
+    </g>
+    <g id="leaf">
+      <path fill="url(#green)" d="M0 0C-3-29 22-56 66-28C46-30 50 20 0 0"/>
+      <path fill="#246953" d="M0 0Q22-32 58-30Q24-27 0 5Z"/>
+    </g>
+    <g id="plant">
+      <path fill="none" stroke="#3b8263" stroke-width="7" d="M0 0Q-10 49 9 124T12 251"/>
+      <use href="#leaf" transform="translate(0 91) rotate(-15)"/>
+      <use href="#leaf" transform="translate(5 117) scale(-1 1)"/>
+      <use href="#leaf" transform="translate(17 177) scale(1.4 1.4)"/>
+      <use href="#leaf" transform="translate(15 194) scale(-1.3 1.3)"/>
+      <use href="#bloom" transform="rotate(-16) scale(.86 1)"/>
+    </g>
+  </defs>
+  <use href="#plant" transform="translate(29 140) rotate(-9) scale(.66)"/>
+  <use href="#plant" transform="translate(113 56) rotate(7)"/>
+  <use href="#plant" transform="translate(181 161) rotate(16) scale(-.76 .76)"/>
+  <use href="#leaf" transform="translate(7 283) scale(1.25 1.6)"/>
+  <use href="#leaf" transform="translate(204 280) scale(-1.1 1.4)"/>
+  <use href="#bloom" transform="translate(60 230) scale(.36)"/>
+</svg>

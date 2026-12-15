@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none">
+  <defs>
+    <linearGradient id="arc" x2="1" y2=".3">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff"/><stop offset=".67" stop-color="#ffe5a3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="glint" fill="#fff6ca" d="M0-13Q1-1 9 0Q1 1 0 13Q-1 1-9 0Q-1-1 0-13"/>
+  </defs>
+  <path stroke="url(#arc)" stroke-dasharray="5 7" stroke-linecap="round" stroke-width="2" d="M410 278C221 336 56 147 180 148C293 149 227 285 45 89"/>
+  <g transform="translate(18 41) rotate(-12 55 44)" stroke-linejoin="round">
+    <path fill="#fffdf4" d="M0 0L120 27L55 50L30 87Z"/>
+    <path fill="#a8d5ff" d="M0 0L55 50L30 87Z"/>
+    <path fill="#78b1ed" d="M0 0L36 61L30 87L55 50Z"/>
+    <path fill="#e6f3ff" d="M0 0L36 61L98 81L55 50Z"/>
+  </g>
+  <use href="#glint" x="182" y="66"/><use href="#glint" x="79" y="214"/>
+  <use href="#glint" transform="translate(99 205) scale(.5)"/>
+</svg>
