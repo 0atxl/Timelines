@@ -94,11 +94,30 @@ export default function Create() {
         "Can’t read local documents. Saving is paused. Download your work before leaving.",
       );
     }
-    const requested = new URLSearchParams(location.search).get("example");
+    const query = new URLSearchParams(location.search);
+    const requested = query.get("example");
     if (requested !== null) {
       const index =
         requested === "study" ? 1 : requested === "presentation" ? 2 : 0;
-      setPlan({ ...createRoadmap(samples[index]), theme: sampleThemes[index] });
+      let demo: Roadmap | undefined;
+      if (query.has("demo")) {
+        try {
+          const parsed = roadmapSchema.safeParse(
+            JSON.parse(sessionStorage.getItem("timelines:demo") ?? "null"),
+          );
+          if (parsed.success && parsed.data.kind === samples[index].kind)
+            demo = parsed.data;
+          sessionStorage.removeItem("timelines:demo");
+        } catch {
+          /* Fall back to the built-in example. */
+        }
+      }
+      setPlan(
+        demo ?? {
+          ...createRoadmap(samples[index]),
+          theme: sampleThemes[index],
+        },
+      );
       history.replaceState(null, "", "/create");
     }
     return () => request.current?.abort();

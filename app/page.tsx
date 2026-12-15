@@ -5,106 +5,83 @@ import {
   FileCode,
   FileText,
   NotebookPen,
+  FileDown,
+  ListTree,
+  Sparkles,
 } from "lucide-react";
-import { Bird, Brand } from "./brand";
+import { Brand } from "./brand";
+import { Showcase } from "./showcase";
 
 export default function Landing() {
   return (
     <main className="landing">
       <section className="day">
-        <nav>
-          <Brand />
-          <a href="#showcase">Showcase</a>
-          <a href="#how">How it works</a>
-          <Link href="/create" className="btn primary">
-            Start creating <ArrowUpRight size={17} />
-          </Link>
-        </nav>
-        <div className="intro">
-          <h1>
-            Turn messy notes
-            <br />
-            into <em>living timelines.</em>
-          </h1>
-          <p>
-            Your notes become interactive roadmaps
-            <br /> you can edit, download, and keep.
-          </p>
-          <div className="actions">
-            <Link className="btn" href="/create">
-              Start creating <ArrowRight size={18} />
+        <div className="skyline">
+          <nav>
+            <Brand />
+            <a href="#showcase">Showcase</a>
+            <a href="#how">How it works</a>
+            <Link href="/create" className="btn primary">
+              Start creating <ArrowUpRight size={17} />
             </Link>
-            <Link className="btn ghost" href="/create?example=garden">
-              Try an example
-            </Link>
-          </div>
-        </div>
-        <div aria-hidden="true" className="trail">
-          <FileText />
-          <NotebookPen />
-          <FileCode />
-        </div>
-        <div aria-hidden="true" className="flight" />
-        <div className="window" id="showcase">
-          <div className="garden" aria-hidden="true" />
-          <Bird />
-          <div className="bar">
-            <i />
-            <i />
-            <i />
-          </div>
-          <div className="preview">
-            <h2>The Space Race</h2>
-            <em>1957 — 1969</em>
-            <div className="events">
-              {[
-                [
-                  "1957",
-                  "Sputnik 1",
-                  "The first artificial satellite reaches Earth orbit.",
-                ],
-                [
-                  "1961",
-                  "First human in space",
-                  "Yuri Gagarin orbits Earth aboard Vostok 1.",
-                ],
-                [
-                  "1969",
-                  "Moon landing",
-                  "Apollo 11 lands in the Sea of Tranquility.",
-                ],
-              ].map(([year, title, note]) => (
-                <details key={year}>
-                  <summary>
-                    {year} · {title}
-                  </summary>
-                  <p>{note}</p>
-                </details>
-              ))}
+          </nav>
+          <div className="intro">
+            <h1>
+              Turn messy notes
+              <br />
+              into <em>living timelines.</em>
+            </h1>
+            <p>
+              Turn a brief or PDF into an interactive roadmap, study plan or
+              talk.
+              <br />
+              Edit it here, then take it with you as a single HTML file.
+            </p>
+            <div className="actions">
+              <Link className="btn" href="/create">
+                Start creating <ArrowRight size={18} />
+              </Link>
+              <a className="btn ghost" href="#showcase">
+                Try an example
+              </a>
             </div>
-            <small>Choose a milestone to explore</small>
           </div>
+          <div aria-hidden="true" className="trail">
+            <FileText />
+            <NotebookPen />
+            <FileCode />
+          </div>
+          <div aria-hidden="true" className="flight" />
         </div>
+        <Showcase />
       </section>
       <section id="how">
-        <h2>From a rough brief to a plan</h2>
+        <h2>
+          From rough notes to <em>your own HTML.</em>
+        </h2>
         <div>
           {[
-            [
-              "Bring your notes",
-              "Paste a brief or attach a PDF, Markdown or text file. Use your own Gemini key.",
-            ],
-            [
-              "Shape the roadmap",
-              "Reorder milestones, refine the tasks and check them off as you go.",
-            ],
-            [
-              "Keep your work",
-              "Download one interactive HTML file. Open it offline in any modern browser.",
-            ],
-          ].map(([title, copy], i) => (
+            {
+              icon: NotebookPen,
+              title: "Bring your notes",
+              copy: "Paste a brief or attach a PDF, Markdown or text file. Add your Gemini key to generate.",
+            },
+            {
+              icon: ListTree,
+              title: "Make it yours",
+              copy: "Switch themes, rearrange sections and edit directly on the page. Ask Gemini to revise any selected passage.",
+            },
+            {
+              icon: FileDown,
+              title: "Take it offline",
+              copy: "Download one HTML file. Open it in a browser to check off tasks, track study progress or rehearse a talk.",
+            },
+          ].map(({ icon: Icon, title, copy }) => (
             <div key={title}>
-              <b>0{i + 1}</b>
+              <div className="sketch" aria-hidden="true">
+                <Icon />
+                <Sparkles />
+              </div>
               <h3>{title}</h3>
               <p>{copy}</p>
             </div>
@@ -115,8 +92,9 @@ export default function Landing() {
         <div className="garden" aria-hidden="true" />
         <h2>Where will you start?</h2>
         <Link className="btn" href="/create">
-          Create a roadmap <ArrowRight size={18} />
+          Start creating <ArrowRight size={18} />
         </Link>
+        <p>No account required · Bring your own Gemini key</p>
       </footer>
     </main>
   );
