@@ -1,0 +1,48 @@
+name: Vercel
+on:
+  push:
+    branches: [redesign/v2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify Next.js production build
+        if: vars.VERCEL_TARGET != 'preview' && vars.VERCEL_TARGET != 'production'
+        run: npm run build
+      - name: Build and deploy to Vercel
+        if: github.ref == 'refs/heads/redesign/v2' && (vars.VERCEL_TARGET == 'preview' || vars.VERCEL_TARGET == 'production')
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          TARGET: ${{ vars.VERCEL_TARGET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${VERCEL_TOKEN:?Add the VERCEL_TOKEN repository secret}"
+          : "${VERCEL_ORG_ID:?Add the VERCEL_ORG_ID repository secret}"
+          : "${VERCEL_PROJECT_ID:?Add the VERCEL_PROJECT_ID repository secret}"
+          flags=()
+          if [[ "$TARGET" == production ]]; then flags+=(--prod); fi
+          cli=(npx --yes vercel@69.2.0)
+          "${cli[@]}" pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
+          "${cli[@]}" build "${flags[@]}" --token="$VERCEL_TOKEN"
+          "${cli[@]}" deploy --prebuilt "${flags[@]}" --token="$VERCEL_TOKEN"

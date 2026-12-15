@@ -2,6 +2,18 @@
 
 Run `npm ci` and `npm run dev`. Open http://127.0.0.1:3210/create to create a document or explore the three editable examples without a key.
 
+## Deploy to Vercel
+
+[Import the GitHub repository](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2F0atxl%2FTimelines) for automatic deployments from this repository. The V2 app lives on **redesign/v2** at the repository root. The default branch master contains the earlier app. In Vercel, set Settings → Environments → Production → Branch Tracking to `redesign/v2`. If Vercel built master during import, create a deployment from the latest V2 commit and verify its branch before sharing the URL.
+
+Use the Next.js preset, Node.js 24 and the default build settings with Fluid compute. No Gemini environment variable is needed. Each visitor supplies a key. Keep uploads under 4 MB on Vercel to allow room for the rest of the request within the default 4.5 MB function payload limit.
+
+### Optional GitHub Actions deployment
+
+The Vercel workflow runs a production build on pushes to `redesign/v2`. Leave `VERCEL_TARGET` unset when using Vercel's automatic Git deployments to avoid duplicate deployments.
+
+To deploy from Actions instead, link a Vercel project and add repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`. Get the IDs from the linked project's `.vercel/project.json`. Set the repository variable `VERCEL_TARGET` to `preview` or `production` to deploy on each V2 push. Keep credentials out of source control.
+
 ## Create
 
 - Select Auto, Roadmap, Study plan or Presentation and a visual theme. Auto asks Gemini to infer the type from the brief and file.
@@ -42,4 +54,4 @@ Phases 2 and 3 share a validated ordered-section model, limited to twenty sectio
 4. Review coverage of longer schedules and presentations on real briefs.
 5. Evaluate Gemini on representative briefs and attachments for factual accuracy, coverage, latency and correction effort.
 6. Review theme fidelity with longer documents as the section library grows.
-7. Polish the landing page transitions, review accessibility and storage, and verify production readiness.
+7. Review accessibility and storage, and verify the deployed app.

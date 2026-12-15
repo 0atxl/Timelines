@@ -8,6 +8,14 @@ export async function readGeneration(
   notify: (status: string) => void,
 ) {
   if (
+    response.status === 413 &&
+    !response.headers.get("content-type")?.includes("application/json")
+  )
+    return {
+      error:
+        "This upload exceeds the host’s request limit. Try a file under 4 MB.",
+    };
+  if (
     !response.headers.get("content-type")?.includes("application/x-ndjson") ||
     !response.body
   )
