@@ -1,7 +1,7 @@
 name: Vercel
 on:
   push:
-    branches: [redesign/v2]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
         if: vars.VERCEL_TARGET != 'preview' && vars.VERCEL_TARGET != 'production'
         run: npm run build
       - name: Build and deploy to Vercel
-        if: github.ref == 'refs/heads/redesign/v2' && (vars.VERCEL_TARGET == 'preview' || vars.VERCEL_TARGET == 'production')
+        if: github.ref == 'refs/heads/main' && (vars.VERCEL_TARGET == 'preview' || vars.VERCEL_TARGET == 'production')
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
