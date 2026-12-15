@@ -25,6 +25,7 @@ import {
   type Roadmap,
 } from "../../src/roadmap";
 import { download, Paper, read, write, type Target } from "./paper";
+import { Bird } from "../brand";
 import { Themes } from "./themes";
 
 const task = () => ({ id: crypto.randomUUID(), text: "New task", done: false });
@@ -258,7 +259,7 @@ export function Workspace({
                 document
                   .getElementById("step-" + section.id)
                   ?.querySelector<HTMLTextAreaElement>(
-                    ".task:last-child textarea",
+                    ".topic:last-child .task textarea",
                   )
                   ?.focus(),
               );
@@ -337,9 +338,39 @@ export function Workspace({
           <ArrowLeft />
           <span>Create</span>
         </button>
-        <small>{status}</small>
+        <div className="docName">
+          <Bird />
+          <strong title={plan.title}>{plan.title}</strong>
+          <small>{status}</small>
+        </div>
+        {edit && (
+          <div className="subtools">
+            <button
+              aria-expanded={outline}
+              onClick={() => {
+                setOutline(!outline);
+                if (innerWidth <= 980) setProperties(false);
+              }}
+            >
+              <ListTree />
+              Outline
+            </button>
+            <button
+              aria-expanded={properties}
+              onClick={() => {
+                setProperties(!properties);
+                if (innerWidth <= 980) setOutline(false);
+              }}
+            >
+              <SlidersHorizontal />
+              Properties
+            </button>
+          </div>
+        )}
+
         <button
           aria-label="Undo"
+          title="Undo (Ctrl or ⌘ Z)"
           disabled={busy || !undo.current.length}
           onClick={() => travel(true)}
         >
@@ -347,16 +378,23 @@ export function Workspace({
         </button>
         <button
           aria-label="Redo"
+          title="Redo (Ctrl or ⌘ Shift Z)"
           disabled={busy || !redo.current.length}
           onClick={() => travel(false)}
         >
           <Redo2 />
         </button>
-        <button disabled={busy} aria-label="Gemini key" onClick={settings}>
+        <button
+          disabled={busy}
+          aria-label="Gemini key"
+          title="Gemini key settings"
+          onClick={settings}
+        >
           <KeyRound />
         </button>
         <button
           disabled={busy}
+          className="editMode"
           onClick={() => {
             setEdit(!edit);
             setProperties(!edit && matchMedia("(min-width:981px)").matches);
@@ -386,30 +424,6 @@ export function Workspace({
           <span>Export HTML</span>
         </button>
       </div>
-      {edit && (
-        <div className="subtools">
-          <button
-            aria-expanded={outline}
-            onClick={() => {
-              setOutline(!outline);
-              if (innerWidth <= 980) setProperties(false);
-            }}
-          >
-            <ListTree />
-            Outline
-          </button>
-          <button
-            aria-expanded={properties}
-            onClick={() => {
-              setProperties(!properties);
-              if (innerWidth <= 980) setOutline(false);
-            }}
-          >
-            <SlidersHorizontal />
-            Properties
-          </button>
-        </div>
-      )}
       {error && (
         <div role="alert">
           {error}{" "}
@@ -420,9 +434,13 @@ export function Workspace({
       )}
       <div className="frame">
         {outline && (
-          <aside>
+          <aside className="outline">
             <strong>Outline</strong>
-            <button disabled={busy} onClick={() => focusStep()}>
+            <button
+              aria-current={!section}
+              disabled={busy}
+              onClick={() => focusStep()}
+            >
               {plan.title}
             </button>
             {plan.steps.map((step, i) => (
@@ -432,7 +450,8 @@ export function Workspace({
                 aria-current={i === index}
                 onClick={() => focusStep(step.id)}
               >
-                {i + 1}. {step.title}
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {step.title}
               </button>
             ))}
           </aside>
@@ -496,7 +515,7 @@ export function Workspace({
                 </select>
               </label>
             ))}
-            <strong>Selection</strong>
+            <strong className="selectionHeading">Selection</strong>
             <small>{scope}</small>
             {commands}
           </aside>

@@ -1,3 +1,4 @@
+import { ListChecks } from "lucide-react";
 import type { Roadmap } from "../../src/roadmap";
 import { useRef, useState, type CSSProperties } from "react";
 
@@ -134,6 +135,7 @@ export function Checklist({ plan, onCheck, onReminders }: Props) {
     >
       <button
         className="tab"
+        aria-label="Checklist"
         aria-expanded={open}
         onClick={() => {
           if (pinned.current) close();
@@ -143,7 +145,8 @@ export function Checklist({ plan, onCheck, onReminders }: Props) {
           }
         }}
       >
-        ✓ Checklist
+        <ListChecks size={19} aria-hidden="true" />
+        <span>Checklist</span>
       </button>
       <div className="drawer" hidden={!open}>
         <div className="drawerHead">
@@ -274,7 +277,7 @@ export const trailStyle = `
 .paper .stop{display:block;position:relative;flex:1;height:65%;padding:0;animation:showStop .32s var(--delay) ease-out both;font:600 14px/1.2 var(--sans)}
 .paper .stop b,.paper .stop span{position:absolute;top:var(--y);left:50%;transform:translate(-50%,-50%)}
 .paper .stop small{display:block;color:var(--highlight);font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.paper[data-trail] li{scroll-margin-top:62px}
+
 .paper[data-theme=retro-poster][data-trail] li .meta{display:flex;width:fit-content;align-items:center}
 .paper[data-trail] .meta:has(.fold){align-items:center}
 .paper .stop b{width:32px;height:32px;border:2px solid var(--highlight);background:var(--page);display:grid;place-items:center;border-radius:100%;transform:none;margin:-16px}
@@ -299,11 +302,16 @@ export const trailStyle = `
 .paper li:has(.fold[aria-expanded=true]) .phaseTasks{animation:showStop .22s ease-out}
 .paper[data-trail] .task:hover{background:color-mix(in srgb,var(--highlight) 7%,transparent)}
 .paper[data-trail] .task input:checked{animation:taskDone .28s ease}
-.paper .readingBar{display:flex;align-items:center;gap:12px;position:sticky;z-index:5;top:0;margin:calc(0px - var(--inset)) calc(0px - var(--inset)) 22px;padding:9px 0 9px var(--inset);background:var(--page);border-bottom:1px solid var(--rule)}
-.paper .readingBar .meta{flex:1;align-items:center;flex-wrap:wrap;gap:4px 12px}
-.paper .readingBar .meta span{white-space:nowrap}
-.paper .dock{position:relative;flex:none;width:max-content;max-width:100%;font:500 15px/1.35 var(--sans);color:#fff}
-.paper .dock .tab{padding:9px 15px;background:var(--ink);border-radius:18px 0 0 18px;color:var(--page);font:600 14px var(--sans)}
+.paper .readingBar{margin:0 0 18px;padding:10px 0 16px;border-bottom:1px solid var(--rule)}
+.paper .readingBar .meta{align-items:center;flex-wrap:wrap;gap:4px 12px}
+.paper .dock{position:sticky;top:15px;z-index:5;width:max-content;margin:calc(16px - var(--inset)) calc(0px - var(--inset)) -36px auto;font:500 15px/1.35 var(--sans);color:white}
+.paper .dock .tab{height:36px;display:flex;align-items:center;background:var(--ink);border-radius:12px 0 0 12px;color:var(--page);padding:0 10px;gap:0;font:600 14px var(--sans)}
+.paper .tab span{max-width:0;overflow:hidden;transition:max-width .18s,padding .18s}
+.paper .tab:is(:focus-visible,[aria-expanded=true]) span{max-width:95px;padding-left:8px}
+@container(max-width:720px){
+ .paper .dock{position:relative;top:auto}
+ .paper .readingBar{padding-right:32px}
+}
 .paper .drawer{position:absolute;right:0;top:100%;width:min(342px,calc(100cqw + var(--inset)));max-height:calc(75dvh - 64px);overflow:auto;overscroll-behavior:contain;background:#182637;border-radius:12px 0 12px 12px;padding:18px;box-shadow:0 12px 36px #14274133;animation:revealList .2s ease-out}
 .paper .drawerHead,.paper .reminder,.paper .drawer form,.paper .drawer label{display:flex;align-items:center;justify-content:space-between;gap:9px}
 .paper .drawerHead{font-size:19px;font-weight:650}
@@ -340,7 +348,7 @@ export const trailStyle = `
 }
 @media print{
  .paper .dock,.paper .fold{display:none}
- .paper .readingBar{position:static}
+ .paper .readingBar{margin-top:0}
  .paper li:has(.fold) :is(p,.phaseTasks){display:block!important}
 }
 `;

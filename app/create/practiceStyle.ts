@@ -1,6 +1,6 @@
 export const practiceStyle = `
 .paper:is([data-format=study],[data-format=presentation]){--sans:"Instrument Sans Variable",Arial,sans-serif;--inset:clamp(18px,5vw,54px);font:17px/1.5 var(--sans);padding:var(--inset);max-width:980px}
-.paper:is([data-format=study],[data-format=presentation]) li{scroll-margin-top:64px}
+
 .paper:is([data-format=study],[data-format=presentation]) li .meta{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
 .paper:is([data-format=study],[data-format=presentation]) .fold{margin-left:auto}
 .paper .practice h2{font-size:clamp(25px,4cqw,34px);margin:var(--gap) 0 14px;letter-spacing:-.035em}
@@ -29,7 +29,7 @@ export const practiceStyle = `
 .paper .confidence button[data-filled=true]:before{background:var(--highlight)}
 .paper .confidence button:hover:before{scale:1.22}
 .paper .confidence button[aria-pressed=true]:before{outline:1px solid var(--highlight);outline-offset:2px}
-.paper .topic,.paper .practice details,.paper .practice button{scroll-margin-top:84px}
+.paper .topic,.paper .practice details,.paper .practice button{scroll-margin-top:16px}
 @container(max-width:520px){
  .paper .subjects{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .paper .subjects>div{padding:12px}

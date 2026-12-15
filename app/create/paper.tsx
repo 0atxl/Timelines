@@ -187,10 +187,10 @@ export function Paper({
       }
     >
       {interactive && (
-        <div className="readingBar">
-          {status}
+        <>
           <Checklist plan={plan} onCheck={onCheck} onReminders={onReminders} />
-        </div>
+          <div className="readingBar">{status}</div>
+        </>
       )}
       <div className="cover">
         {!interactive && status}
