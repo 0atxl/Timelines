@@ -27,6 +27,17 @@ jobs:
       - name: Verify Next.js production build
         if: vars.VERCEL_TARGET != 'preview' && vars.VERCEL_TARGET != 'production'
         run: npm run build
+      - name: Verify PDF dependencies in the generation function
+        if: vars.VERCEL_TARGET != 'preview' && vars.VERCEL_TARGET != 'production'
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          const trace = JSON.parse(readFileSync('.next/server/app/api/generate/route.js.nft.json', 'utf8'));
+          for (const file of ['@napi-rs/canvas/index.js', 'canvas-linux-x64-gnu/skia.linux-x64-gnu.node', 'pdfjs-dist/legacy/build/pdf.worker.mjs']) {
+            assert(trace.files.some(path => path.endsWith('/' + file)), 'Missing PDF runtime file: ' + file);
+          }
+          JS
       - name: Build and deploy to Vercel
         if: github.ref == 'refs/heads/main' && (vars.VERCEL_TARGET == 'preview' || vars.VERCEL_TARGET == 'production')
         env:

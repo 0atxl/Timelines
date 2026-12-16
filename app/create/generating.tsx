@@ -16,6 +16,14 @@ export async function readGeneration(
         "This upload exceeds the host’s request limit. Try a file under 4 MB.",
     };
   if (
+    !response.ok &&
+    !response.headers.get("content-type")?.includes("application/json")
+  ) {
+    return {
+      error: `The generation server returned HTTP ${response.status}. Your brief is still here.`,
+    };
+  }
+  if (
     !response.headers.get("content-type")?.includes("application/x-ndjson") ||
     !response.body
   )

@@ -1,5 +1,3 @@
-import { PDFParse } from "pdf-parse";
-
 export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
 export const MAX_PDF_PAGES = 20;
 export const MAX_EXTRACTED_CHARACTERS = 24_000;
@@ -19,9 +17,9 @@ export type ExtractedAttachment = {
 };
 
 export class AttachmentError extends Error {
-  readonly status: 400 | 413 | 422;
+  readonly status: 400 | 413 | 422 | 503;
 
-  constructor(message: string, status: 400 | 413 | 422 = 400) {
+  constructor(message: string, status: 400 | 413 | 422 | 503 = 400) {
     super(message);
     this.name = "AttachmentError";
     this.status = status;
@@ -73,6 +71,13 @@ async function extractPdfFile(file: AttachmentFile, bytes: Uint8Array) {
     throw new AttachmentError("The PDF file signature could not be verified.", 422);
   }
 
+  // Keep the native PDF runtime out of text generation and revision requests.
+  const { PDFParse } = await import("pdf-parse").catch(() => {
+    throw new AttachmentError(
+      "The PDF reader is unavailable. Paste the text or upload a text file instead.",
+      503,
+    );
+  });
   const parser = new PDFParse({ data: bytes });
 
   try {
