@@ -1,3 +1,4 @@
+import { MAX_ATTACHMENT_MB } from "../../src/domain/attachments";
 import { Bird } from "../brand";
 import { themeCatalog, type DocumentTheme } from "../../src/domain/themes";
 import { palettes } from "./presets";
@@ -12,8 +13,7 @@ export async function readGeneration(
     !response.headers.get("content-type")?.includes("application/json")
   )
     return {
-      error:
-        "This upload exceeds the host’s request limit. Try a file under 4 MB.",
+      error: `This upload exceeds the host’s request limit. Try a file under ${MAX_ATTACHMENT_MB} MB.`,
     };
   if (
     !response.ok &&

@@ -6,7 +6,7 @@ Run `npm ci` and `npm run dev`. Open http://127.0.0.1:3210/create to create a do
 
 [Import the GitHub repository](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2F0atxl%2FTimelines) for automatic deployments from this repository. The app lives at the repository root on the default branch **main**. For an existing Vercel project, check Settings → Environments → Production → Branch Tracking and select `main`.
 
-Use the Next.js preset, Node.js 24 and the default build settings with Fluid compute. No Gemini environment variable is needed. Each visitor supplies a key. Keep uploads under 4 MB on Vercel to allow room for the rest of the request within the default 4.5 MB function payload limit.
+Use the Next.js preset, Node.js 24 and the default build settings with Fluid compute. No Gemini environment variable is needed. Each visitor supplies a key. The 4 MB file limit leaves room for the rest of the request within the default 4.5 MB function payload limit.
 
 ### Optional GitHub Actions deployment
 
@@ -17,7 +17,7 @@ To deploy from Actions instead, link a Vercel project and add repository secrets
 ## Create
 
 - Select Auto, Roadmap, Study plan or Presentation and a visual theme. Auto asks Gemini to infer the type from the brief and file.
-- Enter up to 8,000 characters and optionally drop one Markdown, text or text-based PDF file. Limits are 5 MB, 20 PDF pages and 24,000 extracted characters.
+- Enter up to 8,000 characters and optionally drop one Markdown, text or text-based PDF file. Limits are 4 MB, 20 PDF pages and 24,000 extracted characters.
 - Add a Gemini key for generation and AI revisions. The key stays in page memory. The app sends it through the local server to Google with the brief and extracted file text, or the selected text, instruction and document context. Gemini 3.5 Flash-Lite gets one correction attempt for malformed output. Project quotas and billing apply.
 - The last twelve saved documents stay in local browser storage. Older roadmap records open with the original default settings.
 

@@ -1,4 +1,5 @@
-export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
+import { MAX_ATTACHMENT_BYTES, MAX_ATTACHMENT_MB } from "../domain/attachments";
+
 export const MAX_PDF_PAGES = 20;
 export const MAX_EXTRACTED_CHARACTERS = 24_000;
 
@@ -98,7 +99,10 @@ async function extractPdfFile(file: AttachmentFile, bytes: Uint8Array) {
       name: file.name,
       kind: "pdf" as const,
       pageCount: info.total,
-      text: normalizeExtractedText(result.text),
+      // Page labels in result.text exist even when no page contains text.
+      text: normalizeExtractedText(
+        result.pages.some((page) => page.text.trim()) ? result.text : "",
+      ),
     };
   } catch (error) {
     if (error instanceof AttachmentError) {
@@ -125,7 +129,7 @@ export async function extractAttachmentText(file: AttachmentFile): Promise<Extra
 
   if (file.size > MAX_ATTACHMENT_BYTES) {
     throw new AttachmentError(
-      `Attachments must be ${Math.floor(MAX_ATTACHMENT_BYTES / (1024 * 1024))} MB or smaller.`,
+      `Attachments must be ${MAX_ATTACHMENT_MB} MB or smaller.`,
       413,
     );
   }
@@ -150,7 +154,7 @@ export async function extractAttachmentText(file: AttachmentFile): Promise<Extra
 
   if (bytes.byteLength > MAX_ATTACHMENT_BYTES) {
     throw new AttachmentError(
-      `Attachments must be ${Math.floor(MAX_ATTACHMENT_BYTES / (1024 * 1024))} MB or smaller.`,
+      `Attachments must be ${MAX_ATTACHMENT_MB} MB or smaller.`,
       413,
     );
   }

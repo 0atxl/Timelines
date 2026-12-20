@@ -17,8 +17,11 @@ import { GEMINI_MODEL } from "../../../src/domain/gemini";
 import {
   AttachmentError,
   extractAttachmentText,
-  MAX_ATTACHMENT_BYTES,
 } from "../../../src/server/attachments";
+import {
+  MAX_ATTACHMENT_BYTES,
+  MAX_ATTACHMENT_MB,
+} from "../../../src/domain/attachments";
 import {
   acquireGenerationSlot,
   releaseGenerationSlot,
@@ -76,7 +79,7 @@ async function generate(
     Number(request.headers.get("content-length")) >
     MAX_ATTACHMENT_BYTES + 64000
   )
-    return fail("Use a file up to 5 MB and a shorter brief.", 413);
+    return fail(`Use a file up to ${MAX_ATTACHMENT_MB} MB and a shorter brief.`, 413);
   if (!checkGenerationRateLimit(resolveClientKey(request)).allowed)
     return fail("Wait a minute before trying again.", 429);
   if (!acquireGenerationSlot())

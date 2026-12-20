@@ -22,6 +22,10 @@ import {
   type Kind,
   type Roadmap,
 } from "../../src/roadmap";
+import {
+  MAX_ATTACHMENT_BYTES,
+  MAX_ATTACHMENT_MB,
+} from "../../src/domain/attachments";
 import type { DocumentTheme } from "../../src/domain/themes";
 import { Paper, paperStyle } from "./paper";
 import { Workspace } from "./editor";
@@ -54,10 +58,12 @@ export default function Create() {
     if (
       files.length !== 1 ||
       !item.size ||
-      item.size > 5 * 1024 * 1024 ||
+      item.size > MAX_ATTACHMENT_BYTES ||
       !/[.](pdf|md|markdown|txt)$/i.test(item.name)
     ) {
-      setError("Choose one non-empty PDF, Markdown or text file up to 5 MB.");
+      setError(
+        `Choose one non-empty PDF, Markdown or text file up to ${MAX_ATTACHMENT_MB} MB.`,
+      );
       return;
     }
     setFile(item);
@@ -402,7 +408,7 @@ export default function Create() {
                   </div>
                 </form>
                 <small>
-                  Drop a PDF, Markdown or text file up to 5 MB · Gemini 3.5
+                  Drop a PDF, Markdown or text file up to {MAX_ATTACHMENT_MB} MB · Gemini 3.5
                   Flash-Lite
                 </small>
                 {error && <p role="alert">{error}</p>}
