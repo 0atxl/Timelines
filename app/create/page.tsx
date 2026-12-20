@@ -28,6 +28,7 @@ import {
 } from "../../src/domain/attachments";
 import type { DocumentTheme } from "../../src/domain/themes";
 import { Paper, paperStyle } from "./paper";
+import { providers, type Provider } from "../../src/domain/providers";
 import { Workspace } from "./editor";
 import { Themes } from "./themes";
 import { Generating, readGeneration } from "./generating";
@@ -47,8 +48,14 @@ export default function Create() {
   const pickedTheme = useRef(false);
   const [examples, setExamples] = useState<Roadmap[]>([]);
   const [drag, setDrag] = useState(false);
+  const [provider, setProvider] = useState<Provider>("gemini");
+  const [keys, setKeys] = useState({ gemini: "", groq: "" });
+  const key = keys[provider];
+  const [draftProvider, setDraftProvider] = useState<Provider>("gemini");
+  const draft = providers[draftProvider];
   const [draftKey, setDraftKey] = useState("");
   function settings() {
+    setDraftProvider(provider);
     setDraftKey(key);
     dialog.current?.showModal();
   }
@@ -69,7 +76,6 @@ export default function Create() {
     setFile(item);
     setError("");
   }
-  const [key, setKey] = useState("");
   const [brief, setBrief] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState("");
@@ -170,6 +176,7 @@ export default function Create() {
     form.set("brief", brief);
     form.set("theme", theme);
     form.set("kind", kind);
+    form.set("provider", provider);
     form.set("key", key.trim());
     if (file) form.set("file", file);
     try {
@@ -254,6 +261,7 @@ export default function Create() {
                 : "Saved locally"
               : "Example"
           }
+          provider={provider}
           apiKey={key}
           settings={settings}
         />
@@ -263,11 +271,12 @@ export default function Create() {
             <Brand />
             <button disabled={busy} onClick={settings}>
               <KeyRound />
-              {key ? "Key added" : "Gemini key"}
+              {key ? providers[provider].name : "AI settings"}
             </button>
           </header>
           {busy ? (
             <Generating
+              model={providers[provider].label}
               theme={theme}
               status={progress}
               stop={() => request.current?.abort()}
@@ -408,8 +417,8 @@ export default function Create() {
                   </div>
                 </form>
                 <small>
-                  Drop a PDF, Markdown or text file up to {MAX_ATTACHMENT_MB} MB · Gemini 3.5
-                  Flash-Lite
+                  Drop a PDF, Markdown or text file up to {MAX_ATTACHMENT_MB} MB
+                  · {providers[provider].label}
                 </small>
                 {error && <p role="alert">{error}</p>}
               </section>
@@ -421,18 +430,20 @@ export default function Create() {
       )}
       <dialog
         ref={dialog}
-        aria-label="Gemini key settings"
+        aria-label="AI settings"
         onClose={() => setDraftKey("")}
       >
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            setKey(draftKey.trim());
+            setKeys({ ...keys, [draftProvider]: draftKey.trim() });
+            setProvider(draftProvider);
+            setError("");
             dialog.current?.close();
           }}
         >
           <div className="row">
-            <strong>Gemini API key</strong>
+            <strong>AI settings</strong>
             <button
               type="button"
               aria-label="Close"
@@ -441,37 +452,47 @@ export default function Create() {
               <X />
             </button>
           </div>
+          <label className="providerField">
+            Provider
+            <select
+              value={draftProvider}
+              onChange={(e) => {
+                const next = e.target.value as Provider;
+                setDraftProvider(next);
+                setDraftKey(keys[next]);
+              }}
+            >
+              <option value="gemini">{providers.gemini.label}</option>
+              <option value="groq">{providers.groq.label}</option>
+            </select>
+          </label>
+          <label className="providerField">
+            {draft.name} API key
+            <input
+              key={draftProvider}
+              type="password"
+              autoComplete="off"
+              maxLength={256}
+              value={draftKey}
+              onChange={(e) => setDraftKey(e.target.value)}
+              placeholder={`Paste your ${draft.name} key`}
+            />
+          </label>
           <p>
-            Your key stays in memory until you leave or refresh. Requests go
-            through Timelines to Google with your brief and extracted file text,
-            or your selected text and its context.
-          </p>
-          <input
-            type="password"
-            aria-label="Gemini API key"
-            autoComplete="off"
-            maxLength={256}
-            value={draftKey}
-            onChange={(e) => setDraftKey(e.target.value)}
-            placeholder="Paste your key"
-          />
-          <p>
-            Use a free-tier project to avoid charges. Google’s limits and
+            Keys stay in memory until you leave or refresh. Timelines sends your
+            brief and extracted file text or selected text and context only to{" "}
+            {draftProvider === "groq" ? "Groq" : "Google"}. Provider limits and
             billing apply.
           </p>
           <div className="row">
-            <a
-              href="https://aistudio.google.com/api-keys"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href={draft.keysUrl} target="_blank" rel="noreferrer">
               Get a key
             </a>
-            {key && (
+            {keys[draftProvider] && (
               <button
                 type="button"
                 onClick={() => {
-                  setKey("");
+                  setKeys({ ...keys, [draftProvider]: "" });
                   dialog.current?.close();
                 }}
               >
@@ -479,7 +500,7 @@ export default function Create() {
               </button>
             )}
             <button className="primary" disabled={!draftKey.trim()}>
-              Use key
+              Use {draft.name}
             </button>
           </div>
         </form>

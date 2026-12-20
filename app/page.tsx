@@ -64,12 +64,12 @@ export default function Landing() {
             {
               icon: NotebookPen,
               title: "Bring your notes",
-              copy: "Paste a brief or attach a PDF, Markdown or text file. Add your Gemini key to generate.",
+              copy: "Paste a brief or attach a PDF, Markdown or text file. Add your Gemini or Groq key to generate.",
             },
             {
               icon: ListTree,
               title: "Make it yours",
-              copy: "Switch themes, rearrange sections and edit directly on the page. Ask Gemini to revise any selected passage.",
+              copy: "Switch themes, rearrange sections and edit directly on the page. Ask AI to revise any selected passage.",
             },
             {
               icon: FileDown,
@@ -94,7 +94,7 @@ export default function Landing() {
         <Link className="btn" href="/create">
           Start creating <ArrowRight size={18} />
         </Link>
-        <p>No account required · Bring your own Gemini key</p>
+        <p>No account required · Bring your own Gemini or Groq key</p>
       </footer>
     </main>
   );

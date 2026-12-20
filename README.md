@@ -6,7 +6,7 @@ Run `npm ci` and `npm run dev`. Open http://127.0.0.1:3210/create to create a do
 
 [Import the GitHub repository](https://vercel.com/new/import?s=https%3A%2F%2Fgithub.com%2F0atxl%2FTimelines) for automatic deployments from this repository. The app lives at the repository root on the default branch **main**. For an existing Vercel project, check Settings → Environments → Production → Branch Tracking and select `main`.
 
-Use the Next.js preset, Node.js 24 and the default build settings with Fluid compute. No Gemini environment variable is needed. Each visitor supplies a key. The 4 MB file limit leaves room for the rest of the request within the default 4.5 MB function payload limit.
+Use the Next.js preset, Node.js 24 and the default build settings with Fluid compute. No provider environment variable is needed. Each visitor supplies a key. The 4 MB file limit leaves room for the rest of the request within the default 4.5 MB function payload limit.
 
 ### Optional GitHub Actions deployment
 
@@ -16,14 +16,14 @@ To deploy from Actions instead, link a Vercel project and add repository secrets
 
 ## Create
 
-- Select Auto, Roadmap, Study plan or Presentation and a visual theme. Auto asks Gemini to infer the type from the brief and file.
+- Select Auto, Roadmap, Study plan or Presentation and a visual theme. Auto asks the selected model to infer the type from the brief and file.
 - Enter up to 8,000 characters and optionally drop one Markdown, text or text-based PDF file. Limits are 4 MB, 20 PDF pages and 24,000 extracted characters.
-- Add a Gemini key for generation and AI revisions. The key stays in page memory. The app sends it through the local server to Google with the brief and extracted file text, or the selected text, instruction and document context. Gemini 3.5 Flash-Lite gets one correction attempt for malformed output. Project quotas and billing apply.
+- Open AI settings and choose Gemini 3.5 Flash-Lite (default) or Groq GPT-OSS 120B. Enter the matching key and confirm. Each key stays in page memory until cleared or refreshed. Switch providers manually for generation or revisions. Only the selected provider receives the request through Timelines, including the brief and extracted file text or the selected text, instruction and context. Provider quotas and billing apply.
 - The last twelve saved documents stay in local browser storage. Older roadmap records open with the original default settings.
 
 ### Generation
 
-Ordinary briefs use one Gemini request. Explicit counts in the brief such as “12 slides”, “15 milestones” or “10-week study plan” use up to three sequential requests, each producing at most seven sections. Each batch receives the full brief, extracted source and earlier section titles. The first batch owns the document summary and shared fields. One extra correction request is available across the entire document. A quota error stops generation. Only complete documents are saved.
+Ordinary briefs use one provider request. Explicit counts in the brief such as “12 slides”, “15 milestones” or “10-week study plan” use up to three sequential requests, each producing at most seven sections. Each batch receives the full brief, extracted source and earlier section titles. The first batch owns the document summary and shared fields. One extra correction request is available across the entire document. A quota error stops generation. Only complete documents are saved.
 
 The loader reports the current operation and section range. Its animation follows the selected theme and respects reduced motion. Stop generation cancels future work and keeps the brief and attachment. Already submitted requests can still count against the project's quota.
 
@@ -52,6 +52,6 @@ With Trail layout and any of the first five themes, View and standalone HTML hav
 Phases 2 and 3 share a validated ordered-section model, limited to twenty sections and eight tasks per section. Presentations are preparation documents. Live Gemini output, PDF quality and deployment remain unverified.
 
 4. Review coverage of longer schedules and presentations on real briefs.
-5. Evaluate Gemini on representative briefs and attachments for factual accuracy, coverage, latency and correction effort.
+5. Evaluate both providers on representative briefs and attachments for factual accuracy, coverage, latency and correction effort.
 6. Review theme fidelity with longer documents as the section library grows.
 7. Review accessibility and storage, and verify the deployed app.

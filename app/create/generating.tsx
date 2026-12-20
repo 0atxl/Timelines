@@ -50,10 +50,12 @@ export async function readGeneration(
 
 const route = "M63 146 C126 146 128 87 206 87 S315 147 395 119 S455 61 519 61";
 export function Generating({
+  model,
   theme,
   status,
   stop,
 }: {
+  model: string;
   theme: DocumentTheme;
   status: string;
   stop: () => void;
@@ -139,7 +141,9 @@ export function Generating({
         </div>
       </div>
       <h1 role="status">{status}</h1>
-      <p>{themeCatalog[theme].name} · Gemini 3.5 Flash-Lite</p>
+      <p>
+        {themeCatalog[theme].name} · {model}
+      </p>
       <button type="button" autoFocus onClick={stop}>
         Stop generation
       </button>

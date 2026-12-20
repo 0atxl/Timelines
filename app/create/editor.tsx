@@ -25,6 +25,7 @@ import {
   type Roadmap,
 } from "../../src/roadmap";
 import { download, Paper, read, write, type Target } from "./paper";
+import { providers, type Provider } from "../../src/domain/providers";
 import { Bird } from "../brand";
 import { Themes } from "./themes";
 
@@ -35,6 +36,7 @@ export function Workspace({
   save,
   close,
   status,
+  provider,
   apiKey,
   settings,
 }: {
@@ -42,6 +44,7 @@ export function Workspace({
   save: (value: Roadmap) => void;
   close: () => void;
   status: string;
+  provider: Provider;
   apiKey: string;
   settings: () => void;
 }) {
@@ -196,6 +199,7 @@ export function Workspace({
     setError("");
     const form = new FormData();
     form.set("action", "revise");
+    form.set("provider", provider);
     form.set("key", apiKey);
     form.set("brief", prompt.trim());
     form.set("field", current.field);
@@ -386,8 +390,8 @@ export function Workspace({
         </button>
         <button
           disabled={busy}
-          aria-label="Gemini key"
-          title="Gemini key settings"
+          aria-label={`${providers[provider].name} key`}
+          title={`${providers[provider].name} settings`}
           onClick={settings}
         >
           <KeyRound />
@@ -530,7 +534,8 @@ export function Workspace({
           }}
         >
           <small title={scope} aria-live="polite">
-            {busy ? "Revising" : "Selected"} · {scope}
+            {providers[provider].name} · {busy ? "Revising" : "Selected"} ·{" "}
+            {scope}
           </small>
           <div className="row">
             <input

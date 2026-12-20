@@ -60,6 +60,7 @@ dialog {
 }
 .studio textarea,
 dialog input,
+.providerField select,
 .revision input,
 .properties select {
   font:
@@ -194,6 +195,17 @@ dialog {
   width: min(440px, 94%);
   padding: 25px;
   max-height: 90dvh;
+}
+.providerField {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+.providerField + p {
+  margin: 14px 0 18px;
+  color: #475c71;
+  font-size: 14px;
+  line-height: 1.5;
 }
 dialog::backdrop {
   background: #152c4960;
